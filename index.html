@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>average-contract-value-calc | OneGTMLab</title>
+<meta name="description" content="PHP CLI and library: average and median contract value overall and by segment, multi-year deals normalised, MIT">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">average-contract-value-calc</h1>
+<p dir="auto">A PHP command-line tool and library for <a href="https://www.onegtmlab.dev/glossary/average-contract-value">average contract value</a> (ACV): the mean and<br>
+median yearly value of your contracts, overall and by segment. A multi-year deal can be given as total value and term in months and<br>
+is normalised to a yearly figure. Offline, no dependencies. Built by <a href="https://www.onegtmlab.dev/glossary/average-contract-value">OneGTMLab</a> (GTM engineering for B2B teams).</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">composer require jaizendra-netizen/average-contract-value-calc</pre></div>
+<div class="highlight highlight-source-csv" dir="auto"><pre class="notranslate"><span class="pl-en">customer</span><span class="pl-k">,</span><span class="pl-en">annual_value</span><span class="pl-k">,</span><span class="pl-en">segment</span><span class="pl-k">,</span><span class="pl-en">total_value</span><span class="pl-k">,</span><span class="pl-en">term_months</span>
+<span class="pl-s">a</span><span class="pl-k">,</span><span class="pl-s">12000</span><span class="pl-k">,</span><span class="pl-s">smb</span><span class="pl-k">,,</span>
+<span class="pl-s">b</span><span class="pl-k">,</span><span class="pl-s"><span class="pl-pds">"</span>24,000<span class="pl-pds">"</span></span><span class="pl-k">,</span><span class="pl-s">smb</span><span class="pl-k">,,</span>
+<span class="pl-s">c</span><span class="pl-k">,,</span><span class="pl-s">mid</span><span class="pl-k">,</span><span class="pl-s">90000</span><span class="pl-k">,</span><span class="pl-s">36</span>
+<span class="pl-s">d</span><span class="pl-k">,</span><span class="pl-s">60000</span><span class="pl-k">,</span><span class="pl-s">mid</span><span class="pl-k">,,</span></pre></div>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">vendor/bin/acv contracts.csv
+<span class="pl-c"><span class="pl-c">#</span> contracts 4, total 126,000, ACV 31,500, median 27,000</span>
+<span class="pl-c"><span class="pl-c">#</span>   mid              2 contracts  ACV 45,000</span>
+<span class="pl-c"><span class="pl-c">#</span>   smb              2 contracts  ACV 18,000</span></pre></div>
+<p dir="auto">The median sits beside the mean because one very large contract pulls the mean up. See the<br>
+<a href="https://www.onegtmlab.dev/glossary/average-contract-value">ACV glossary entry</a>.</p>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">php tests/run.php</pre></div>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/average-contract-value-calc">github.com/jaizendra-netizen/average-contract-value-calc</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>

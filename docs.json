@@ -1,0 +1,10 @@
+{
+  "name": "average-contract-value-calc",
+  "description": "PHP CLI and library: average and median contract value overall and by segment, multi-year deals normalised, MIT",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
