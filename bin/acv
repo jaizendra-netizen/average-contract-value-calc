@@ -1,0 +1,17 @@
+#!/usr/bin/env php
+<?php
+declare(strict_types=1);
+require __DIR__ . '/../src/Acv.php';
+
+use OneGTMLab\Acv\Acv;
+
+if (($argv[1] ?? '-h') === '-h' || $argv[1] === '--help') {
+    fwrite(STDERR, "usage: acv contracts.csv   (columns: annual_value, or total_value + term_months; optional segment)\nMore: https://www.onegtmlab.dev/glossary/average-contract-value\n");
+    exit(2);
+}
+try {
+    echo Acv::render(Acv::fromRows(Acv::parseCsv((string) file_get_contents($argv[1]))));
+} catch (\InvalidArgumentException $e) {
+    fwrite(STDERR, $e->getMessage() . "\n");
+    exit(2);
+}
